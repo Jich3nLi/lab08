@@ -73,7 +73,7 @@ void *threaded_tally(void *argument) {
             local_counts[index]++;
     }
 
-    pthread_utex_lock(arg->lock);
+    pthread_mutex_lock(arg->lock);
     for (int i=0; i<26; i++) {
         arg->counts[i] += local_counts[i];
     }
